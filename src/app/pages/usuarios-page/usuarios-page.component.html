@@ -1,0 +1,86 @@
+<div id="usuarios">
+
+  <table class="tabla" border="1">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Usuario</th>
+      <th>Administrador</th>
+      <th>Siniestro</th>
+      <th>Acciones</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngFor="let row of usuarios">
+      <td>{{ row.id }}</td>
+      <td>{{ row.full_name }}</td>
+      <td>{{ row.username }}</td>
+      <td>{{ row.is_admin === 1 ? 'Administrador' : 'Voluntario' }}</td>
+      <td>{{ row.siniestro_id }}</td>
+
+      <td>
+        <button class="edit" (click)="openModal(row)">
+          <i class="fa-solid fa-pen-to-square"></i>
+        </button>
+
+        <button class="delete" (click)="openDeleteModal(row)">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <!-- MODAL EDITAR -->
+  <div *ngIf="showModal" class="modal-overlay"
+       (click)="onOverlayClick($event, closeModal.bind(this))">
+
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2>{{ isEditing ? 'Editar usuario' : 'Nuevo usuario' }}</h2>
+
+      <form (submit)="editarUsuario(); $event.preventDefault()">
+
+        <label>Nombre Completo:</label>
+        <input [(ngModel)]="fullName" name="fullName" type="text" />
+
+        <label>Usuario:</label>
+        <input [(ngModel)]="username" name="username" type="text" />
+
+        <label>Contraseña:</label>
+        <input [(ngModel)]="password"
+               name="password"
+               type="password"
+               placeholder="Dejar en blanco para no cambiar" />
+
+        <label>Administrador:</label>
+        <select [(ngModel)]="isAdmin" name="isAdmin">
+          <option [value]="0">Voluntario</option>
+          <option [value]="1">Administrador</option>
+        </select>
+
+        <div class="modal-actions">
+          <button type="button" (click)="closeModal()">Cancelar</button>
+          <button type="submit">{{ isEditing ? 'Actualizar' : 'Guardar' }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL ELIMINAR -->
+  <div *ngIf="showDeleteModal" class="modal-overlay"
+       (click)="onOverlayClick($event, closeDeleteModal.bind(this))">
+
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2>Eliminar usuario</h2>
+      <p>¿Estas seguro que deseas eliminar al usuario {{ usuarioIdToDelete }}?</p>
+
+      <div class="modal-actions">
+        <button (click)="closeDeleteModal()">Cancelar</button>
+        <button (click)="eliminarUsuario()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+</div>

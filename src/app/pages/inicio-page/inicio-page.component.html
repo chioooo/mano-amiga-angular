@@ -1,0 +1,96 @@
+<div id="inicio-page" class="inicio-page">
+
+  <div *ngIf="siniestros.length > 0; else noPosts" class="posts">
+
+    <div class="post" *ngFor="let s of siniestros">
+      <div class="post-header">
+        <h3>🔥 Siniestro nivel {{ s.level }}</h3>
+        <span class="level">Nivel: {{ s.level }}</span>
+      </div>
+
+      <div class="post-body">
+        <div class="izquierda">
+          <p><strong>Dirección:</strong> {{ s.location }}</p>
+          <p><strong>Fecha y hora:</strong> {{ s.date_time }}</p>
+
+          <div class="resources">
+            <p><strong>Recursos necesarios:</strong></p>
+            <ul>
+              <li *ngFor="let r of s.resources.split(',')">
+                {{ r.trim() }}
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="derecha">
+          <img src="./assets/img/incendio.jpg" alt="Siniestro" />
+        </div>
+      </div>
+
+      <div class="post-footer">
+        <div class="join-btn">
+
+          <button class="main-btn" (click)="toggleDropdown(s.id)">
+            Quiero unirme <i class="fa-solid fa-chevron-down"></i>
+          </button>
+
+          <div class="dropdown" *ngIf="openDropdown === s.id">
+
+            <button (click)="unirseComoVoluntario(s.id)">
+              Como voluntario
+            </button>
+
+            <button (click)="openModal(s.id)">
+              Como donador
+            </button>
+
+            <button (click)="unirseComoVoluntario(s.id); openModal(s.id)">
+              Como voluntario y donador
+            </button>
+
+          </div>
+        </div>
+
+        <span class="counter">
+          {{ s.total_voluntarios }} voluntarios
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noPosts>
+    <p class="no-posts">No hay publicaciones por el momento.</p>
+  </ng-template>
+
+  <!-- MODAL -->
+  <div *ngIf="showModal" class="modal-overlay" (click)="onOverlayClick($event)">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2>Nuevos recursos</h2>
+
+      <form (submit)="registrarRecurso($event)">
+
+        <label>Nombre del recurso:</label>
+        <input type="text" [(ngModel)]="name" name="name" required />
+
+        <label>Descripción:</label>
+        <textarea [(ngModel)]="description" name="description" required></textarea>
+
+        <label>Categoría:</label>
+        <select [(ngModel)]="category" name="category" required>
+          <option value="consumible">Consumible</option>
+          <option value="material">Material</option>
+        </select>
+
+        <label>Cantidad:</label>
+        <input type="number" [(ngModel)]="quantity" name="quantity" required />
+
+        <div class="modal-actions">
+          <button type="button" (click)="closeModal()">Cancelar</button>
+          <button type="submit">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</div>

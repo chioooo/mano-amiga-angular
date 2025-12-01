@@ -1,0 +1,32 @@
+<div class="auth-page">
+  <h2>Iniciar Sesión</h2>
+
+  <form (submit)="login($event)">
+    <input
+      type="text"
+      placeholder="Nombre de usuario"
+      [(ngModel)]="username"
+      name="username"
+      required
+    />
+
+    <input
+      type="password"
+      placeholder="Contraseña"
+      [(ngModel)]="password"
+      name="password"
+      required
+    />
+
+    <button type="submit">Ingresar</button>
+  </form>
+
+  <p>
+    ¿No tienes cuenta?
+    <a routerLink="/register">
+      <span> Regístrate</span>
+    </a>
+  </p>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+</div>

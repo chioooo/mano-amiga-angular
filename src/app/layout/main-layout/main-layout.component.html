@@ -1,0 +1,35 @@
+<div id="main-page">
+  <aside class="sidebar">
+    <h2>Gestión</h2>
+
+    <a routerLink="/app" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="fas fa-home"></i> Inicio
+    </a>
+
+    <a *ngIf="isAdmin" routerLink="/app/usuarios" routerLinkActive="active">
+      <i class="fas fa-users"></i> Usuarios
+    </a>
+
+    <a routerLink="/app/perfil" routerLinkActive="active">
+      <i class="fas fa-user"></i> Perfil
+    </a>
+
+    <a *ngIf="isAdmin" routerLink="/app/recursos" routerLinkActive="active">
+      <i class="fas fa-boxes"></i> Recursos
+    </a>
+
+    <a *ngIf="isAdmin" routerLink="/app/siniestros" routerLinkActive="active">
+      <i class="fa-solid fa-skull-crossbones"></i> Siniestros
+    </a>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="kill-btn" (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </div>
+    </header>
+
+    <router-outlet></router-outlet>
+  </main>
+</div>

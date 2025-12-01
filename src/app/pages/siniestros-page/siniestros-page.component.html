@@ -1,0 +1,92 @@
+<div id="siniestros">
+  <button id="btn-new-siniestro" (click)="openModal()" style="margin-top: 20px;">
+    <i class="fa-solid fa-plus"></i> Crear
+  </button>
+
+  <table id="siniestros-table" class="tabla" border="1">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Ubicación</th>
+      <th>Nivel</th>
+      <th>Fecha/Hora</th>
+      <th>Recursos</th>
+      <th>Activo</th>
+      <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let row of siniestros">
+      <td>{{ row.id }}</td>
+      <td>{{ row.location }}</td>
+      <td>{{ row.level }}</td>
+      <td>{{ row.date_time }}</td>
+      <td>{{ row.resources }}</td>
+      <td>{{ row.active }}</td>
+      <td>
+        <button id="btn-edit" class="edit" (click)="openModal(row)">
+          <i class="fa-solid fa-pen-to-square"></i>
+        </button>
+
+        <button id="btn-delete" class="delete" (click)="openDeleteModal(row)">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="showModal" class="modal-overlay"
+       (click)="onOverlayClick($event, closeModal.bind(this))">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2>{{ isEditing ? 'Editar siniestro' : 'Nuevo siniestro' }}</h2>
+
+      <form (submit)="guardarSiniestro(); $event.preventDefault()">
+
+        <label>Ubicación:</label>
+        <input type="text" [(ngModel)]="locationValue" name="location" required />
+
+        <label>Nivel:</label>
+        <select [(ngModel)]="level" name="level" required>
+          <option value="" disabled>Seleccione nivel</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+        </select>
+
+        <ng-container *ngIf="!isEditing">
+          <label>Fecha y hora:</label>
+          <input type="datetime-local" [(ngModel)]="dateTime" name="dateTime" required />
+        </ng-container>
+
+        <label>Recursos:</label>
+        <input type="text" [(ngModel)]="resources" name="resources" required />
+
+        <label>Activo:</label>
+        <select [(ngModel)]="active" name="active" required>
+          <option value="" disabled>Seleccione estado</option>
+          <option value="1">Sí</option>
+          <option value="0">No</option>
+        </select>
+
+        <div class="modal-actions">
+          <button type="button" (click)="closeModal()">Cancelar</button>
+          <button type="submit">{{ isEditing ? 'Actualizar' : 'Guardar' }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div *ngIf="showDeleteModal" class="modal-overlay"
+       (click)="onOverlayClick($event, closeDeleteModal.bind(this))">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2>Eliminar Siniestro</h2>
+      <p>¿Está seguro que desea eliminar el siniestro {{ selectedSiniestroId }}?</p>
+
+      <div class="modal-actions">
+        <button (click)="closeDeleteModal()">Cancelar</button>
+        <button (click)="eliminarSiniestro()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+</div>

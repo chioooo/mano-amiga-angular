@@ -1,0 +1,36 @@
+<div id="recursos">
+  <h2>Recursos</h2>
+
+  <!-- Mensaje de carga -->
+  <p *ngIf="cargando">Cargando recursos...</p>
+
+  <!-- Si no hay datos -->
+  <p *ngIf="!cargando && recursos.length === 0">No hay recursos registrados.</p>
+
+  <!-- Tabla -->
+  <table *ngIf="recursos.length > 0" id="recursos-table" class="tabla" border="1">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th>Categoría</th>
+      <th>Cantidad</th>
+      <th>ID de usuario</th>
+      <th>ID de siniestro</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngFor="let row of recursos">
+      <td>{{ row.id }}</td>
+      <td>{{ row.name }}</td>
+      <td>{{ row.description }}</td>
+      <td>{{ row.category }}</td>
+      <td>{{ row.quantity }}</td>
+      <td>{{ row.usuario_id }}</td>
+      <td>{{ row.siniestro_id }}</td>
+    </tr>
+    </tbody>
+  </table>
+</div>

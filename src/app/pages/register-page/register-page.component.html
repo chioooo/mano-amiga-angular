@@ -1,0 +1,40 @@
+<div class="auth-page">
+  <h2>Registro</h2>
+
+  <form (submit)="register($event)">
+    <input
+      type="text"
+      placeholder="Nombre completo"
+      [(ngModel)]="fullname"
+      name="fullname"
+      required
+    />
+
+    <input
+      type="text"
+      placeholder="Nombre de usuario"
+      [(ngModel)]="username"
+      name="username"
+      required
+    />
+
+    <input
+      type="password"
+      placeholder="Contraseña"
+      [(ngModel)]="password"
+      name="password"
+      required
+    />
+
+    <button type="submit">Registrarse</button>
+  </form>
+
+  <p>
+    ¿Ya tienes cuenta?
+    <a routerLink="/login">
+      <span>Inicia sesión</span>
+    </a>
+  </p>
+
+  <p *ngIf="message" class="msg">{{ message }}</p>
+</div>
